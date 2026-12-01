@@ -28,8 +28,8 @@ from fasthtml.components import Div
 from fasthtml.xtend import Style
 from pyskills.core import resolve
 import dialoghelper
-from dialoghelper.core import add_html, add_msg, is_usable_tool, read_msg, update_msg, find_msgs, find_dname
-from toolslm.funccall import get_schema, resolve_nm
+from dialoghelper.core import add_html, add_msg, is_usable_tool, read_msg, update_msg, find_msgs
+# from toolslm.funccall import get_schema, resolve_nm
 from fastgit import Git
 
 # %% ../nbs/00_dutil.ipynb #6389d58d
