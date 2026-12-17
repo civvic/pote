@@ -48,6 +48,7 @@ toc = true
 # "pote.dialog" = "pote.dialog"
 # "pote.dlg2pyskill" = "pote.dlg2pyskill"
 "pote.flakes" = "pote.flakes"
+"pote.checkpoint" = "pote.checkpoint"
 
 [project.entry-points.fastship]
 pote = 'pote._modidx:d'
