@@ -52,6 +52,12 @@ def DfTable(df=None, fmt_fns=(), col_cls=(), sz="xs", cls="", **kw):
 
     return render if df is None else render(df)
 
+# %% #b1542169
+_css_coll = '''
+.coll ul { list-style-type:none; list-style-position: outside; padding-inline-start: 22px; margin: 0px; }
+.coll .None { color: gray; }
+'''
+
 # %% #a77e3f77
 _css_coll = '''
 .coll ul { list-style-type:none; list-style-position: outside; padding-inline-start: 22px; margin: 0px; }
