@@ -289,6 +289,10 @@ d = { 'settings': { 'branch': 'main',
                            'pote.tree.solveit_node': ('tree.html#solveit_node', 'pote/tree.py')}}}
 
 docs = { 'Docs': [ 'pote.basic',
+            ( 'Checkpoint',
+              'checkpoint.md',
+              'Checkpoint a dialog section for learning flow and dialog maintenance: review, clean up, re-verify. Read '
+              'before checkpointing a section; the invoking prompt names it.'),
             'pote.fasthtml_patching',
             ('Project', 'project.md', 'Global console configuration for consistent output across projects'),
             'pote.dutil',
