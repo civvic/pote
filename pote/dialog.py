@@ -7,7 +7,7 @@ r"""Provide message and dialog introspection, and import/export utilities for so
 Main helper families:
 
 - **Content utilities** — `count_tokens`, `split_md_blocks` to split Markdown blocks; use `header_preview`, `clamp_note` to progressively disclose note content.
-- **Message & dialog utilities** — use `get_msg_id`, `get_output`, `format_output`, `nb_path`, `dlg_module`, `dlg_export`, `get_dialog_link`, `get_msg_id`, `format_output`, `get_output` to locate, export, link, and inspect dialogs and messages.
+- **Message & dialog utilities** — use `get_msg_id`, `get_output`, `format_output`, `nb_path`, `dlg_module`, `dlg_export`, `dlg_md`, `get_dialog_link`, `get_msg_id`, `format_output`, `get_output` to locate, export, link, and inspect dialogs and messages.
 - **Dialog structure** — use `heading_msgs`, `fmt_sections`, `details_sections`, and `section_map` to build and render a dialog outline.
 - **Disclosure** — use `disclose` for Python source, `disclose_msgs` for copied message lists, and `disclose_dialog` or `disclose_nb` for a whole dialog/notebook.
 - **Selection and digests** — use `filter_msgs_v2` to scope and filter messages, then `exportmsgs` to serialize them as Markdown, XML, or JSON.
@@ -152,8 +152,9 @@ Docs: https://civvic.github.io/pote/dialog.md"""
 # %% auto #0
 __all__ = ['get_ids', 'show_ids', 'count_tokens', 'first_para', 'first_sent', 'atx_heading_levels', 'shift_heading_levels',
            'split_md_blocks', 'header_preview', 'clamp_note', 'get_msg_id', 'get_output', 'format_output', 'expand',
-           'expand_replace', 'nb_path', 'dlg_module', 'dlg_export', 'get_dialog_link', 'heading_msgs', 'fmt_sections',
-           'details_sections', 'disclose', 'exportmsgs', 'section_map', 'filter_msgs_v2', 'disclose_msgs', 'importdlg']
+           'expand_replace', 'nb_path', 'dlg_module', 'dlg_export', 'dlg_md', 'get_dialog_link', 'heading_msgs',
+           'fmt_sections', 'details_sections', 'disclose', 'exportmsgs', 'section_map', 'filter_msgs_v2',
+           'disclose_msgs', 'importdlg']
 
 # %% #1e28a183
 import re, json, ast, warnings, copy, asttokens
@@ -473,6 +474,26 @@ async def dlg_export(
     if solo_nb: nb_export(p, lib_path=p.parent, name=mod, solo_nb=solo_nb)
     else: nb_export(p)
     return (lib_path/f"{mod}.py").exists()
+
+# %% #50b0f429
+def dlg_md(
+    dname:str='', # Dialog name: '' for current; otherwise dialoghelper-relative or /-root-relative; omit `.ipynb`
+    dest:str='' # Destination file or dname with suffix `.md`
+):
+    "Export dialog to Markdown and return whether destination exists."
+    from fastship.process import NBProcessor
+    from fastship.pages import nb2md
+    dname = f"/{find_dname(dname)}"
+    p = nb_path(dname)
+    
+    def exported(cell):
+        if not 'export' in cell.directives: cell.source = None
+
+    proc = NBProcessor(p, exported, process=True)
+    md = nb2md(proc.nb, name=Path(proc.nb.path_).stem, html1st=False)
+    dest = dest or p.with_suffix('.md')
+    Path(dest).write_text(md)
+    return dest.exists()
 
 # %% #d11979a8
 async def get_dialog_link(
