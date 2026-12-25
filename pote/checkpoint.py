@@ -21,6 +21,7 @@ notation: /why
 
 - steps keep their iterations, superseded versions included    /learning flow
 - plain fix: fold into the cell it fixes, not a corrected copy below
+- before deleting prompts: count doc, info_md calls in their replies, aliases of one object together; fetched more than once → keep as a message near the code that uses it, unless already there or no later work needs it /deletion removes the evidence of repeats
 - prompts and replies: delete; keep decisions, constraints, open questions as short notes in their place; resolved questions → their decision or verification note
 - delete duplicates, transient inspection cells, commented-out code; keep doc dumps of unfamiliar APIs    /model's in-context reference
 - dojos are katas: keep code and user's prose; fix factual errors only
