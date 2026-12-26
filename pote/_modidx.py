@@ -89,6 +89,7 @@ d = { 'settings': { 'branch': 'main',
                              'pote.dialog.nb_path': ('dialog.html#nb_path', 'pote/dialog.py'),
                              'pote.dialog.dlg_module': ('dialog.html#dlg_module', 'pote/dialog.py'),
                              'pote.dialog.dlg_export': ('dialog.html#dlg_export', 'pote/dialog.py'),
+                             'pote.dialog.dlg_md': ('dialog.html#dlg_md', 'pote/dialog.py'),
                              'pote.dialog.get_dialog_link': ('dialog.html#get_dialog_link', 'pote/dialog.py'),
                              'pote.dialog.empty_dialog_nb': ('dialog.html#empty_dialog_nb', 'pote/dialog.py'),
                              'pote.dialog.heading_msgs': ('dialog.html#heading_msgs', 'pote/dialog.py'),
@@ -289,10 +290,7 @@ d = { 'settings': { 'branch': 'main',
                            'pote.tree.solveit_node': ('tree.html#solveit_node', 'pote/tree.py')}}}
 
 docs = { 'Docs': [ 'pote.basic',
-            ( 'Checkpoint',
-              'checkpoint.md',
-              'Checkpoint a dialog section for learning flow and dialog maintenance: review, clean up, re-verify. Read '
-              'before checkpointing a section; the invoking prompt names it.'),
+            'pote.checkpoint',
             'pote.fasthtml_patching',
             ('Project', 'project.md', 'Global console configuration for consistent output across projects'),
             'pote.dutil',
@@ -324,4 +322,5 @@ docs = { 'Docs': [ 'pote.basic',
             ('test_disclose', 'test_disclose.md', '')],
   'data': [ ('core', 'data/test.md', 'Fill in a module description here'),
             ('log_across', 'data/log_across.md', ''),
-            ('test_export', 'data/test_export.md', '')]}
+            ('test_export', 'data/test_export.md', ''),
+            ('test_md', 'data/test_md.md', 'nb 2 md')]}
