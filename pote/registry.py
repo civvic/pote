@@ -6,7 +6,6 @@ Docs: https://civvic.github.io/pote/registry.md"""
 
 # %% auto #0
 __all__ = ['FuncInfoT', 'NULLREG', 'noop', 'FuncInfo', 'union2tuple', 'Registry', 'patch_to', 'patch', 'check_regs', 'namer']
-__all__ = ['FuncInfoT', 'NULLREG', 'noop', 'FuncInfo', 'union2tuple', 'Registry', 'patch_to', 'patch', 'check_regs', 'namer']
 
 # %% #87969ee1
 import asyncio
@@ -82,7 +81,6 @@ def _info_context(f: Callable, signature: inspect.Signature | None = None) -> bo
     )
 
 class Registry(dict[str, FuncInfoT]):
-    """Normal mapping of callables (sync or async) that can be populated through a decorator
     """Normal mapping of callables (sync or async) that can be populated through a decorator
     key: function name
     value: FuncInfoT
@@ -197,14 +195,6 @@ def check_regs(
     func = f
     while isinstance(func, partial): func = func.func
     func = inspect.unwrap(func)
-    name = func.__name__ if alias is None else alias
-    assert name in self and self[name][0] is f, f'{name} is not registered to this callable'
-    if alias is None: assert name in func.__globals__, f'{name} is missing from its module'
-    if suffix:
-        variant = name + suffix
-        assert variant in func.__globals__, f'{variant} is missing from its module'
-        assert variant in self, f'{variant} is not registered'
-    if target is not None: assert name in dir(target), f'{name} is missing from {target.__name__}'
     name = func.__name__ if alias is None else alias
     assert name in self and self[name][0] is f, f'{name} is not registered to this callable'
     if alias is None: assert name in func.__globals__, f'{name} is missing from its module'
